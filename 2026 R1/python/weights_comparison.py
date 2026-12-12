@@ -8,7 +8,7 @@ Targets:   sin(pi t), sin(2 pi t), sin(pi t^2) at n = 4 and 5 segments, level 5;
            the DI1 curve of 2023-11-07 (n = 5) and the H.15 curve of 2023-10-11 (n = 4), level 5.
 For each fit: mean and max pointwise |error| (function targets: on a 401-point grid, in the
 target's units; curves: at the market points, in bp), signature-space cost, breakpoints,
-starts converged. Writes 2026/_figs/weights_comparison.{csv,tex}.
+starts converged. Writes output/weights_comparison.{csv,tex} next to this script.
 No arguments. 30 fits at N_STARTS = 12, one line per start. A start under the working or uniform
 schedule often runs to the iteration cap (about 17 s) because those schedules leave the problem
 badly scaled; expect 40-70 minutes in total, most of it on those two schedules.
@@ -41,7 +41,7 @@ FUNCTIONS = [
     ("sin(pi t^2)", lambda t: np.sin(np.pi * t ** 2), lambda t: 2 * np.pi * t * np.cos(np.pi * t ** 2), (4, 5)),
 ]
 CURVES = [("DI1", "2023-11-07", 5), ("H.15", "2023-10-11", 4)]
-OUT_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_figs"))
+OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")   # next to this script
 
 
 def log(msg, t0):

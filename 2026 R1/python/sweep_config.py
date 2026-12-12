@@ -4,7 +4,7 @@ sweep_config.py -- configuration sweep for the Section 5 inversions.
 For each curve and each (n segments, level m, minimum segment length), run the
 variance-equalising weighted regression and record the pointwise fit error at
 the market points (bp), the breakpoints, and the convergence count. Writes
-  2026/_figs/sweep_config.csv   and   2026/_figs/sweep_config.tex
+  output/sweep_config.csv   and   output/sweep_config.tex   (output/ next to this script)
 No arguments; prints one line per configuration with timing. Expected run time
 5-8 minutes at N_STARTS = 12 (about 20 fits).
 """
@@ -34,7 +34,7 @@ DT_MIN_FRACTIONS = (0.05, 0.02)  # minimum segment length as a fraction of the p
 N_STARTS = 12
 SEED = 20260913
 AXIS = "sqrt"
-OUT_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_figs"))
+OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")   # next to this script
 
 
 def main():

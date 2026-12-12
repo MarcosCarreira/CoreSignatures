@@ -5,7 +5,7 @@ fig_inversion_examples.py -- the Section 4 example figures, regenerated with cor
                               sin(pi t), sin(pi t^2), and sin(pi t^2) + 1 - t (both solutions)
   fig4_multi_piece.{png,pdf}  two stacked panels: 4- and 5-segment regressions (Listing 4)
                               of sin(pi t) and sin(2 pi t) at level 5, variance-equalising weights
-Written to 2026/_figs/. No arguments. Run time about ten minutes (four regressions, 24 starts each).
+Written to output/ next to this script. No arguments. Run time about ten minutes (four regressions, 24 starts each).
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from coresig import (Words, signature_of_smooth, two_piece_inversion, variance_e
 N_STARTS = 24
 SEED = 20260913
 LEVEL = 5
-FIG_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_figs"))
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")   # next to this script
 FIG_W = 7.4
 FONT = 11
 plt.rcParams.update({"font.size": FONT, "axes.titlesize": FONT, "axes.labelsize": FONT,

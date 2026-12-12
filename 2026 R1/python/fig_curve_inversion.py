@@ -2,7 +2,7 @@
 fig_curve_inversion.py -- Section 5 figures and table: two term structures
 inverted into a few line segments from their core signature.
 
-Produces (in 2026/_figs/, PNG + PDF):
+Produces (in output/ next to this script, PNG + PDF):
   fig5_di1_inversion      DI1 curve on DI1_DATE: (a) (tau, rate) with market points;
                           (b) (sqrt(tau) normalised, rate) with the N_SEG_DI1-segment
                           inversion at level M_DI1 overlaid, breakpoints marked.
@@ -10,7 +10,7 @@ Produces (in 2026/_figs/, PNG + PDF):
   fig5_level_sweep        fit error (bp) against truncation level, both curves.
   fig5_axis_weights       target-magnitude weight schedule under the
                           (tau, x) and (sqrt(tau), x) axes, both curves, log scale.
-and the LaTeX fragment 2026/_figs/results_curve_inversion.tex with the results table.
+and the LaTeX fragment output/results_curve_inversion.tex with the results table.
 
 No arguments: full-quality defaults. `python fig_curve_inversion.py --quick`
 uses fewer starts for a smoke test. Prints per-step progress with timings.
@@ -46,7 +46,7 @@ AXIS = "sqrt"                  # path axis for the inversion: 'sqrt' or 'linear'
 N_STARTS_FULL = 24
 N_STARTS_QUICK = 4
 SEED = 20260913
-FIG_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_figs"))
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")   # next to this script
 FIG_W = 7.4                    # inches; ~0.8 of the A4 text width when printed
 FONT = 11
 

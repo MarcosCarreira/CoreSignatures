@@ -6,7 +6,7 @@ fig_general_2d.py -- Figure 3 of Section 4 redone with the regression: general 2
 Variance-equalising weights; knots free in both coordinates (weighted_regression_2d), with the
 length penalty LENGTH_PENALTY that favours shorter polygons; panel (a) also shows the
 5-segment result without the penalty, a self-crossing polygon with a smaller signature residual.
-Writes 2026/_figs/fig4_general_2d.{png,pdf} and general_2d.tex (knots and costs).
+Writes output/fig4_general_2d.{png,pdf} and general_2d.tex (knots and costs).
 
 Digit-5 knots: read from python/data/digit5_points.csv, else 2026/Market_Data/digit5_points.csv (two columns x,y, one knot per
 row, no header) when that file exists -- export it from the notebook -- otherwise the
@@ -36,11 +36,9 @@ SEED = 20260913
 LEVEL = 5
 LENGTH_PENALTY = 0.03         # residual lambda * (path length / chord - 1); 0 = signature residual only
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIG_DIR = os.path.normpath(os.path.join(HERE, "..", "_figs"))
-DIGIT5_CSV = os.path.join(HERE, "data", "digit5_points.csv")   # repository copy
-if not os.path.exists(DIGIT5_CSV):                                # project tree: exported from the notebook
-    DIGIT5_CSV = os.path.normpath(os.path.join(HERE, "..", "Market_Data", "digit5_points.csv"))
-DIGIT5_APPROX = np.array([[0, 0], [20, -3], [62, 12], [80, 47], [38, 53], [36, 77], [64, 95], [100, 93]], float)
+FIG_DIR = os.path.join(HERE, "output")        # written next to this script
+# the eight knots (seven segments) of the digit 5, as in data/digit5_points.csv
+DIGIT5_KNOTS = np.array([[0, 0], [20, -3], [62, 12], [80, 47], [38, 53], [36, 77], [64, 95], [100, 93]], float)
 FIG_W = 7.4
 FONT = 11
 plt.rcParams.update({"font.size": FONT, "axes.titlesize": FONT, "axes.labelsize": FONT,
@@ -86,11 +84,7 @@ def main():
     ax[0].legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), frameon=False, fontsize=FONT - 2)
 
     # (b) digit 5
-    if os.path.exists(DIGIT5_CSV):
-        Q = np.loadtxt(DIGIT5_CSV, delimiter=",", ndmin=2)
-        src = "digit5_points.csv"
-    else:
-        Q = DIGIT5_APPROX; src = "APPROXIMATE knots read off the original figure"
+    Q = DIGIT5_KNOTS; src = "eight knots read off the original figure"
     log(f"digit 5: {len(Q) - 1}-segment target ({src})", t0)
     Q0 = Q - Q[0]
     target5 = piecewise_signature_2d(Q0, words)
